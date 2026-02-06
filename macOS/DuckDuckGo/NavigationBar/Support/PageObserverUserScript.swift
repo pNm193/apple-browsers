@@ -16,8 +16,8 @@
 //  limitations under the License.
 //
 
-import WebKit
 import UserScript
+import WebKit
 
 protocol PageObserverUserScriptDelegate: AnyObject {
 
