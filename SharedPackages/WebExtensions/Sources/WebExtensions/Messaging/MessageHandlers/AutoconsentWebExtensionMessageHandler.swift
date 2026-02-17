@@ -251,9 +251,9 @@ public final class AutoconsentWebExtensionMessageHandler: WebExtensionMessageHan
         Logger.webExtensions.debug("⚙️ Is Autoconsent Setting Enabled: \(isEnabled)")
 
         // Uncomment to force-enable web extension CPM regardless of app settings (required for testing as a replacement to native CPM)
-        // return .success(["enabled": true])
+         return .success(["enabled": true])
 
-        return .success(["enabled": isEnabled])
+//        return .success(["enabled": isEnabled])
     }
 
     private func handleExtensionLog(_ params: [String: Any]?) -> WebExtensionMessageResult {
