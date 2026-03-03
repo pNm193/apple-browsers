@@ -33,6 +33,8 @@ import PersistenceTestingUtils
 import Combine
 @testable import Core
 
+// swiftlint:disable force_try
+
 final class MockTabDelegate: TabDelegate {
     private(set) var didRequestLoadQueryCalled = false
     private(set) var capturedQuery: String?
