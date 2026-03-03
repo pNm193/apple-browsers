@@ -41,7 +41,7 @@ public enum TrackerBlockingReason: String {
         switch self {
         case .firstParty:
             return .ownedByFirstParty
-        case .ruleException:
+        case .ruleException, .defaultIgnore, .matchedRuleIgnore:
             return .ruleException
         case .unprotectedDomain:
             return .protectionDisabled
