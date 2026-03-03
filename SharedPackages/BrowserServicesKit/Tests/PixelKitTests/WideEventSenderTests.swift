@@ -750,7 +750,7 @@ final class WideEventSenderTests: XCTestCase {
         XCTAssertEqual(global?["is_first_daily_occurrence"] as? Bool, true)
     }
 
-    func testPOSTRequestOmitsFirstDailyOccurrenceWhenNotFirstToday() {
+    func testPOSTRequestIncludesFirstDailyOccurrenceAsBooleanWhenNotFirstToday() {
         let mockStorage = MockWideEventStorage()
         mockStorage.timestamps[SenderTestWideEventData.metadata.type] = Date()
 
@@ -768,7 +768,7 @@ final class WideEventSenderTests: XCTestCase {
         let body = capturedPOSTRequests[0].body
         let json = try? JSONSerialization.jsonObject(with: body, options: []) as? [String: Any]
         let global = json?["global"] as? [String: Any]
-        XCTAssertNil(global?["is_first_daily_occurrence"])
+        XCTAssertEqual(global?["is_first_daily_occurrence"] as? Bool, false)
     }
 }
 

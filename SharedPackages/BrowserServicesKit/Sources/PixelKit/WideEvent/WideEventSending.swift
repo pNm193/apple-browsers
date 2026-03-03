@@ -230,9 +230,7 @@ public final class DefaultWideEventSender: WideEventSending {
             break
         }
 
-        if isFirstDailyOccurrence {
-            parameters[WideEventParameter.Global.isFirstDailyOccurrence] = true
-        }
+        parameters[WideEventParameter.Global.isFirstDailyOccurrence] = isFirstDailyOccurrence
 
         return parameters
     }
