@@ -200,7 +200,7 @@
 "recover.synced.data.sheet.title" = "Recover your synced data";
 
 /* Recovering Data Sheet - Description */
-"recovering.data.description" = "Reconnecting to sync your bookmarks, saved logins, and other device.";
+"recovering.data.description" = "Reconnecting to sync your bookmarks, saved logins, and other data.";
 
 /* Recovering Data Sheet - Status */
 "recovering.data.status" = "Connecting...";

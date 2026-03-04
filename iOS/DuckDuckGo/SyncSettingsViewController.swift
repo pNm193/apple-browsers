@@ -314,8 +314,6 @@ class SyncSettingsViewController: UIHostingController<SyncSettingsView> {
         // so dismiss the recovering sheet if it is still visible at that point.
         if authState != .inactive {
             dismissRecoveringDataViewIfPresented()
-        }
-        if authState != .inactive {
             rootView.model.syncEnabled(recoveryCode: recoveryCode)
             refreshDevices()
         }
