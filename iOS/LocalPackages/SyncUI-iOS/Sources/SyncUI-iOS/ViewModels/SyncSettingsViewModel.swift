@@ -144,6 +144,10 @@ public class SyncSettingsViewModel: ObservableObject {
         isAutoRestoreEnabled ? UserText.autoRestoreStatusOn : UserText.autoRestoreStatusOff
     }
 
+    var isRecoverSyncedDataActionAvailable: Bool {
+        isAccountRecoveryAvailable || delegate?.isEligibleForAutoRestore() == true
+    }
+
     public weak var delegate: SyncManagementViewModelDelegate?
     private(set) var isOnDevEnvironment: Bool
     private(set) var switchToProdEnvironment: () -> Void = {}
@@ -339,6 +343,24 @@ public class SyncSettingsViewModel: ObservableObject {
             guard await commonAuthenticate() else { return }
             delegate?.showRecoveringDataAutoRestore()
         }
+    }
+
+    @MainActor
+    func handleRecoverSyncedDataTap() async -> Bool {
+        if delegate?.isEligibleForAutoRestore() == true {
+            delegate?.showAutoRestoreReady()
+            return false
+        }
+
+        guard isAccountRecoveryAvailable else {
+            return false
+        }
+
+        guard await commonAuthenticate() else {
+            return false
+        }
+
+        return true
     }
 
     public var syncBookmarksPausedTitle: String? {

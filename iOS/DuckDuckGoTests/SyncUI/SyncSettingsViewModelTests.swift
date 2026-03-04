@@ -275,6 +275,44 @@ final class SyncSettingsViewModelTests: XCTestCase {
         XCTAssertTrue(sut.shouldShowPasscodeRequiredAlert)
     }
 
+    func testWhenAccountRecoveryDisabledAndEligibleForAutoRestoreThenRecoverSyncedDataActionIsAvailable() {
+        let autoRestoreProvider = MockSyncAutoRestoreHandler()
+        let delegate = MockSyncSettingsViewModelDelegate()
+        delegate.isEligibleForAutoRestoreValue = true
+        let sut = makeSut(autoRestoreProvider: autoRestoreProvider, delegate: delegate)
+        sut.isAccountRecoveryAvailable = false
+
+        XCTAssertTrue(sut.isRecoverSyncedDataActionAvailable)
+    }
+
+    func testWhenHandleRecoverSyncedDataTapAndEligibleForAutoRestoreThenAutoRestoreReadyShownWithoutAuthentication() async {
+        let autoRestoreProvider = MockSyncAutoRestoreHandler()
+        let delegate = MockSyncSettingsViewModelDelegate()
+        delegate.isEligibleForAutoRestoreValue = true
+        let sut = makeSut(autoRestoreProvider: autoRestoreProvider, delegate: delegate)
+        sut.isAccountRecoveryAvailable = false
+
+        let shouldShowRecoverSyncedDataSheet = await sut.handleRecoverSyncedDataTap()
+
+        XCTAssertFalse(shouldShowRecoverSyncedDataSheet)
+        XCTAssertEqual(delegate.authenticateUserCallCount, 0)
+        XCTAssertEqual(delegate.showAutoRestoreReadyCallCount, 1)
+    }
+
+    func testWhenHandleRecoverSyncedDataTapAndNotEligibleThenAuthenticatesAndShowsRecoveryCodeSheet() async {
+        let autoRestoreProvider = MockSyncAutoRestoreHandler()
+        let delegate = MockSyncSettingsViewModelDelegate()
+        delegate.isEligibleForAutoRestoreValue = false
+        let sut = makeSut(autoRestoreProvider: autoRestoreProvider, delegate: delegate)
+        sut.isAccountRecoveryAvailable = true
+
+        let shouldShowRecoverSyncedDataSheet = await sut.handleRecoverSyncedDataTap()
+
+        XCTAssertTrue(shouldShowRecoverSyncedDataSheet)
+        XCTAssertEqual(delegate.authenticateUserCallCount, 1)
+        XCTAssertEqual(delegate.showAutoRestoreReadyCallCount, 0)
+    }
+
     private func makeSut(autoRestoreProvider: MockSyncAutoRestoreHandler,
                          delegate: MockSyncSettingsViewModelDelegate? = nil) -> SyncSettingsViewModel {
         let model = SyncSettingsViewModel(
@@ -290,6 +328,9 @@ final class SyncSettingsViewModelTests: XCTestCase {
 private final class MockSyncSettingsViewModelDelegate: SyncManagementViewModelDelegate {
 
     var authenticationError: Error?
+    var isEligibleForAutoRestoreValue = false
+    var authenticateUserCallCount = 0
+    var showAutoRestoreReadyCallCount = 0
     var showRecoveringDataAutoRestoreCallCount = 0
     var showRecoveryCodeEntryCallCount = 0
     var onShowRecoveringDataAutoRestore: (() -> Void)?
@@ -309,14 +350,17 @@ private final class MockSyncSettingsViewModelDelegate: SyncManagementViewModelDe
     var syncCreditCardsPausedButtonTitle: String?
 
     func authenticateUser() async throws {
+        authenticateUserCallCount += 1
         defer { onAuthenticateUserFinished?() }
         if let authenticationError {
             throw authenticationError
         }
     }
 
-    func isEligibleForAutoRestore() -> Bool { false }
-    func showAutoRestoreReady() {}
+    func isEligibleForAutoRestore() -> Bool { isEligibleForAutoRestoreValue }
+    func showAutoRestoreReady() {
+        showAutoRestoreReadyCallCount += 1
+    }
     func showRecoveringDataAutoRestore() {
         showRecoveringDataAutoRestoreCallCount += 1
         onShowRecoveringDataAutoRestore?()

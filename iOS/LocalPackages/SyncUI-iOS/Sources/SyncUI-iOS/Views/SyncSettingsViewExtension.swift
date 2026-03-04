@@ -92,11 +92,7 @@ extension SyncSettingsView {
 
             Button {
                 Task { @MainActor in
-                    if model.delegate?.isEligibleForAutoRestore() == true {
-                        model.delegate?.showAutoRestoreReady()
-                    } else if await model.commonAuthenticate() {
-                        isRecoverSyncedDataSheetVisible = true
-                    }
+                    isRecoverSyncedDataSheetVisible = await model.handleRecoverSyncedDataTap()
                 }
             } label: {
                 Text(UserText.recoverSyncedDataLink)
@@ -107,7 +103,7 @@ extension SyncSettingsView {
                     isRecoverSyncedDataSheetVisible = false
                 })
             })
-            .disabled(!model.isAccountRecoveryAvailable)
+            .disabled(!model.isRecoverSyncedDataActionAvailable)
 
         } header: {
             Text(UserText.otherOptionsSectionHeader)
