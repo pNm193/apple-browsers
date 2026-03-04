@@ -2500,9 +2500,6 @@ https://duckduckgo.com/mac";
 /* The title of the onboarding dialog that promotes Privacy Pro */
 "onboarding.privacypro.promo.title" = "Oh, before I forget...";
 
-/* Body copy for the returning-user restore prompt */
-"onboarding.restore.prompt.body" = "You previously saved bookmarks or autofill data and enabled Auto-Restore.";
-
 /* Primary CTA to start restoring data on returning-user restore prompt */
 "onboarding.restore.prompt.restore.cta" = "Get My Stuff Back";
 

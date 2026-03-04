@@ -22,5 +22,6 @@ import Onboarding
 
 // Legacy view state used by the linear onboarding flow.
 typealias LegacyOnboardingViewState = OnboardingView.ViewState
+typealias LegacyRestorePromptDialogContent = OnboardingView.RestorePromptDialogContent
 
 typealias RebrandedOnboardingView = OnboardingRebranding.OnboardingView

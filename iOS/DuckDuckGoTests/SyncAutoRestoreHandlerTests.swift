@@ -110,17 +110,19 @@ final class SyncAutoRestoreHandlerTests: XCTestCase {
         XCTAssertTrue(sut.isEligibleForAutoRestore())
     }
 
-    func testRestoreFromPreservedAccountWhenSyncThrowsSwallowsError() async {
+    func testRestoreFromPreservedAccountWhenSyncThrowsReturnsFalse() async {
         mockSyncService.enableSyncFromPreservedAccountError = HandlerTestError.expected
 
-        await sut.restoreFromPreservedAccount()
+        let didRestore = await sut.restoreFromPreservedAccount()
 
+        XCTAssertFalse(didRestore)
         XCTAssertEqual(mockSyncService.enableSyncFromPreservedAccountCallCount, 1)
     }
 
-    func testRestoreFromPreservedAccountWhenSyncSucceedsCallsThrough() async {
-        await sut.restoreFromPreservedAccount()
+    func testRestoreFromPreservedAccountWhenSyncSucceedsReturnsTrue() async {
+        let didRestore = await sut.restoreFromPreservedAccount()
 
+        XCTAssertTrue(didRestore)
         XCTAssertEqual(mockSyncService.enableSyncFromPreservedAccountCallCount, 1)
     }
 

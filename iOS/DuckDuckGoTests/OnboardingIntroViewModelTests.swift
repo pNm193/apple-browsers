@@ -117,8 +117,7 @@ final class OnboardingIntroViewModelTests: XCTestCase {
         XCTAssertFalse(contextualDaxDialogs.didCallDisableDaxDialogs)
 
         // WHEN
-        sut.restoreSyncAccountAction()
-        await Task.yield()
+        _ = await sut.restoreSyncAccountAction()
 
         // THEN
         XCTAssertTrue(syncAutoRestoreHandlerMock.didCallRestoreFromPreservedAccount)
@@ -863,7 +862,8 @@ private final class SyncAutoRestoreHandlerMock: SyncAutoRestoreHandling {
         isEligibleForAutoRestoreValue
     }
 
-    func restoreFromPreservedAccount() async {
+    func restoreFromPreservedAccount() async -> Bool {
         didCallRestoreFromPreservedAccount = true
+        return true
     }
 }

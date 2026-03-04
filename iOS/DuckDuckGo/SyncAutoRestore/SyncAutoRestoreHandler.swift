@@ -31,7 +31,7 @@ extension DDGSync: SyncAutoRestoreSyncing {}
 protocol SyncAutoRestoreHandling: SyncAutoRestoreProviding {
     func clearDecision()
     func isEligibleForAutoRestore() -> Bool
-    func restoreFromPreservedAccount() async
+    func restoreFromPreservedAccount() async -> Bool
 }
 
 final class SyncAutoRestoreHandler: SyncAutoRestoreHandling {
@@ -65,8 +65,13 @@ final class SyncAutoRestoreHandler: SyncAutoRestoreHandling {
         evaluateAutoRestoreEligibility()
     }
 
-    func restoreFromPreservedAccount() async {
-        try? await syncService.enableSyncFromPreservedAccount()
+    func restoreFromPreservedAccount() async -> Bool {
+        do {
+            try await syncService.enableSyncFromPreservedAccount()
+            return true
+        } catch {
+            return false
+        }
     }
 
     private func evaluateAutoRestoreEligibility() -> Bool {

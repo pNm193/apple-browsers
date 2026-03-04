@@ -243,11 +243,12 @@ final class OnboardingIntroViewModel: ObservableObject {
         isSkipped = true
     }
 
-    func restoreSyncAccountAction() {
-        Task {
-            await syncAutoRestoreHandler.restoreFromPreservedAccount()
+    func restoreSyncAccountAction() async -> Bool {
+        let didRestoreAccount = await syncAutoRestoreHandler.restoreFromPreservedAccount()
+        if didRestoreAccount {
+            contextualDaxDialogs.disableContextualDaxDialogs()
         }
-        contextualDaxDialogs.disableContextualDaxDialogs()
+        return didRestoreAccount
     }
 
 #if DEBUG || ALPHA
