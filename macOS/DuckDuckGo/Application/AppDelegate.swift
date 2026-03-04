@@ -1708,6 +1708,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if featureFlagger.isFeatureOn(.embeddedExtension) {
             enabledTypes.insert(.embedded)
         }
+        enabledTypes.insert(.substitution)
         await webExtensionManager.syncEmbeddedExtensions(enabledTypes: enabledTypes)
     }
 

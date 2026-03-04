@@ -100,21 +100,21 @@ private extension DuckDuckGoWebExtensionType {
     var installedPixel: WebExtensionPixel? {
         switch self {
         case .embedded: return .embeddedInstalled
-        case .darkReader: return nil
+        default: return nil
         }
     }
 
     func upgradedPixel(fromVersion: String?, toVersion: String?) -> WebExtensionPixel? {
         switch self {
         case .embedded: return .embeddedUpgraded(fromVersion: fromVersion, toVersion: toVersion)
-        case .darkReader: return nil
+        default: return nil
         }
     }
 
     func installErrorPixel(error: Error) -> WebExtensionPixel? {
         switch self {
         case .embedded: return .embeddedInstallError(error: error)
-        case .darkReader: return nil
+        default: return nil
         }
     }
 }
