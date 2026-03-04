@@ -19,7 +19,7 @@
 
 protocol OnboardingRestorePromptHandling {
     func isEligibleForRestorePrompt() -> Bool
-    func restoreSyncAccount()
+    func restoreSyncAccount() async -> Bool
 }
 
 struct OnboardingRestorePromptHandler: OnboardingRestorePromptHandling {
@@ -48,12 +48,10 @@ struct OnboardingRestorePromptHandler: OnboardingRestorePromptHandling {
         return syncAutoRestoreHandler.isEligibleForAutoRestore() && authenticator.canAuthenticate()
     }
 
-    func restoreSyncAccount() {
+    func restoreSyncAccount() async -> Bool {
         guard case .enabled = configuration else {
-            return
+            return false
         }
-        Task {
-            await syncAutoRestoreHandler.restoreFromPreservedAccount()
-        }
+        return await syncAutoRestoreHandler.restoreFromPreservedAccount()
     }
 }

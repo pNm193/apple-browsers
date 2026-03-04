@@ -239,8 +239,10 @@ final class OnboardingIntroViewModel: ObservableObject {
         isSkipped = true
     }
 
-    func restoreSyncAccountAction() {
-        restorePromptHandler.restoreSyncAccount()
+    func restoreSyncAccountAction() async {
+        guard await restorePromptHandler.restoreSyncAccount() else {
+            return
+        }
         contextualDaxDialogs.disableContextualDaxDialogs()
     }
 

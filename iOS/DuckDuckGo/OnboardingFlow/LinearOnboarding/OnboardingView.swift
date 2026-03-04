@@ -136,7 +136,9 @@ struct OnboardingView: View {
                 showCTA: $model.restorePromptState.showContent,
                 isSkipped: $model.isSkipped,
                 restoreAction: {
-                    model.restoreSyncAccountAction()
+                    Task {
+                        await model.restoreSyncAccountAction()
+                    }
                     animateBrowserComparisonViewState(isResumingOnboarding: false)
                 },
                 skipAction: {
@@ -360,7 +362,7 @@ struct OnboardingView_Previews: PreviewProvider {
             false
         }
 
-        func restoreFromPreservedAccount() async {}
+        func restoreFromPreservedAccount() async -> Bool { true }
     }
 
     static var previews: some View {

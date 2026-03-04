@@ -53,5 +53,5 @@ final class MockSyncAutoRestoreHandler: SyncAutoRestoreHandling {
         false
     }
 
-    func restoreFromPreservedAccount() async {}
+    func restoreFromPreservedAccount() async -> Bool { true }
 }
