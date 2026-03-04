@@ -21,6 +21,7 @@ import SwiftUI
 import DuckUI
 import DesignResourcesKit
 import LocalAuthentication
+import UIKit
 
 public struct AutoRestoreReadyView: View {
 
@@ -99,5 +100,15 @@ public struct AutoRestoreReadyView: View {
             }
         }
         .background(Color(designSystemColor: .backgroundSheets))
+        .alert(isPresented: $model.shouldShowPasscodeRequiredAlert) {
+            Alert(
+                title: Text("Secure Your Device to Use Sync & Backup"),
+                message: Text("A device password is required to use Sync & Backup."),
+                dismissButton: .default(Text("Go to Settings"), action: {
+                    UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
+                    model.shouldShowPasscodeRequiredAlert = false
+                })
+            )
+        }
     }
 }
