@@ -258,28 +258,54 @@ extension OnboardingRebranding {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
 
+        @ViewBuilder
         private func introView(shouldShowSkipOnboardingButton: Bool) -> some View {
-            let skipOnboardingView: AnyView? = if shouldShowSkipOnboardingButton {
-                AnyView(
-                    SkipOnboardingContent(
-                        startBrowsingAction: model.confirmSkipOnboardingAction,
-                        resumeOnboardingAction: {
-                            animateBrowserComparisonViewState(isResumingOnboarding: true)
-                        }
-                    )
+            if model.shouldShowSkipOnboardingDialog {
+                SkipOnboardingContent(
+                    startBrowsingAction: model.confirmSkipOnboardingAction,
+                    resumeOnboardingAction: {
+                        animateBrowserComparisonViewState(isResumingOnboarding: true)
+                    }
                 )
+                .onboardingViewVisibleAfterDelay(OnboardingBubbleAnimationMetrics.contentFadeInDelay)
+            } else if model.shouldShowRestorePrompt {
+                OnboardingView.RestorePromptDialogContent(
+                    animateText: $model.restorePromptState.animateTitle,
+                    animateBody: $model.restorePromptState.animateBody,
+                    showCTA: $model.restorePromptState.showContent,
+                    isSkipped: $model.isSkipped,
+                    restoreAction: {
+                        model.restoreSyncAccountAction()
+                        animateBrowserComparisonViewState(isResumingOnboarding: false)
+                    },
+                    skipAction: model.showSkipOnboardingDialog
+                )
+                .onAppear {
+                    model.restorePromptState.animateTitle = true
+                }
             } else {
-                nil
-            }
+                let skipOnboardingView: AnyView? = if shouldShowSkipOnboardingButton {
+                    AnyView(
+                        SkipOnboardingContent(
+                            startBrowsingAction: model.confirmSkipOnboardingAction,
+                            resumeOnboardingAction: {
+                                animateBrowserComparisonViewState(isResumingOnboarding: true)
+                            }
+                        )
+                    )
+                } else {
+                    nil
+                }
 
-            return IntroDialogContent(
-                title: UserText.Onboarding.Intro.title,
-                skipOnboardingView: skipOnboardingView,
-                continueAction: {
-                    animateBrowserComparisonViewState(isResumingOnboarding: false)
-                },
-                skipAction: model.skipOnboardingAction
-            )
+                IntroDialogContent(
+                    title: UserText.Onboarding.Intro.title,
+                    skipOnboardingView: skipOnboardingView,
+                    continueAction: {
+                        animateBrowserComparisonViewState(isResumingOnboarding: false)
+                    },
+                    skipAction: model.skipOnboardingAction
+                )
+            }
         }
 
         private var browsersComparisonView: some View {
