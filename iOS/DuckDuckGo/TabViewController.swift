@@ -3131,7 +3131,10 @@ extension TabViewController: UserContentControllerDelegate {
 // MARK: - TrackerProtectionSubfeatureDelegate
 extension TabViewController: TrackerProtectionSubfeatureDelegate {
 
-    private static let trackerProtectionMapper = TrackerProtectionEventMapper(tld: tld)
+    private var trackerProtectionMapper: TrackerProtectionEventMapper {
+        TrackerProtectionEventMapper(tld: Self.tld,
+                                     trackerData: ContentBlocking.shared.trackerDataManager.trackerData)
+    }
 
     func trackerProtectionShouldProcessTrackers(_ subfeature: TrackerProtectionSubfeature) -> Bool {
         return privacyInfo?.isFor(self.url) ?? false
@@ -3141,11 +3144,11 @@ extension TabViewController: TrackerProtectionSubfeatureDelegate {
                            didDetectTracker tracker: TrackerProtectionSubfeature.TrackerDetection) {
         guard let url = url else { return }
 
-        if Self.trackerProtectionMapper.isSameSiteDetection(tracker) {
+        if trackerProtectionMapper.isSameSiteDetection(tracker) {
             return
         }
 
-        let detectedRequest = Self.trackerProtectionMapper.detectedRequest(from: tracker)
+        let detectedRequest = trackerProtectionMapper.detectedRequest(from: tracker)
 
         if TrackerProtectionEventMapper.isThirdPartyRequest(tracker) {
             privacyInfo?.trackerInfo.add(detectedThirdPartyRequest: detectedRequest)
@@ -3175,10 +3178,10 @@ extension TabViewController: TrackerProtectionSubfeatureDelegate {
     func trackerProtection(_ subfeature: TrackerProtectionSubfeature,
                            didInjectSurrogate surrogate: TrackerProtectionSubfeature.SurrogateInjection) {
         guard let url = url,
-              let surrogateHost = Self.trackerProtectionMapper.surrogateHost(from: surrogate),
+              let surrogateHost = trackerProtectionMapper.surrogateHost(from: surrogate),
               !surrogateHost.isEmpty else { return }
 
-        let detectedRequest = Self.trackerProtectionMapper.detectedRequest(from: surrogate)
+        let detectedRequest = trackerProtectionMapper.detectedRequest(from: surrogate)
         privacyInfo?.trackerInfo.addInstalledSurrogateHost(surrogateHost, for: detectedRequest, onPageWithURL: url)
     }
 }

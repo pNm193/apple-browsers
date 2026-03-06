@@ -54,6 +54,7 @@ final class ContentBlockingTabExtension: NSObject {
     private let privacyConfigurationManager: PrivacyConfigurationManaging
     private let fbBlockingEnabledProvider: FbBlockingEnabledProvider
     private let tld: TLD
+    private let trackerDataManager: TrackerDataManager
     private var trackersSubject = PassthroughSubject<DetectedTracker, Never>()
 
     private var cancellables = Set<AnyCancellable>()
@@ -74,12 +75,14 @@ final class ContentBlockingTabExtension: NSObject {
          cbaTimeReporter: ContentBlockingAssetsCompilationTimeReporter?,
          privacyConfigurationManager: PrivacyConfigurationManaging,
          tld: TLD,
+         trackerDataManager: TrackerDataManager,
          trackerProtectionSubfeaturePublisher: some Publisher<TrackerProtectionSubfeature?, Never>) {
 
         self.cbaTimeReporter = cbaTimeReporter
         self.fbBlockingEnabledProvider = fbBlockingEnabledProvider
         self.privacyConfigurationManager = privacyConfigurationManager
         self.tld = tld
+        self.trackerDataManager = trackerDataManager
         super.init()
 
         userContentControllerFuture.sink { [weak self] userContentController in
@@ -140,7 +143,7 @@ extension ContentBlockingTabExtension: NavigationResponder {
 extension ContentBlockingTabExtension: TrackerProtectionSubfeatureDelegate {
 
     private var trackerProtectionMapper: TrackerProtectionEventMapper {
-        TrackerProtectionEventMapper(tld: tld)
+        TrackerProtectionEventMapper(tld: tld, trackerData: trackerDataManager.trackerData)
     }
 
     func trackerProtectionShouldProcessTrackers(_ subfeature: TrackerProtectionSubfeature) -> Bool {

@@ -149,6 +149,7 @@ extension TabExtensionsBuilder {
                                         cbaTimeReporter: dependencies.cbaTimeReporter,
                                         privacyConfigurationManager: dependencies.privacyFeatures.contentBlocking.privacyConfigurationManager,
                                         tld: dependencies.privacyFeatures.contentBlocking.tld,
+                                        trackerDataManager: dependencies.privacyFeatures.contentBlocking.trackerDataManager,
                                         trackerProtectionSubfeaturePublisher: userScripts.map(\.?.trackerProtectionSubfeature))
         }
 

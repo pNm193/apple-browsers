@@ -235,7 +235,8 @@ public class AdClickAttributionLogic {
         let isAttributionMatch: Bool
         if case .allowed(reason: .adClickAttribution) = request.state {
             isAttributionMatch = true
-        } else if case .activeAttribution(let vendor, _, _) = state,
+        } else if case .allowed = request.state,
+                  case .activeAttribution(let vendor, _, _) = state,
                   let host = request.domain,
                   tld.eTLDplus1(host) == vendor {
             isAttributionMatch = true
