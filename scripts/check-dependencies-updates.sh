@@ -429,21 +429,17 @@ main() {
 
     # Filter to direct dependencies only
     rm -rf "$FILTERED_PKGS_FILE"
-    if [[ "$SHOW_ALL" == true ]]; then
-        cp "$RESOLVED_PKGS_FILE" "$FILTERED_PKGS_FILE"
-    else
-        while IFS='|' read -r url version; do
-            [[ -z "$url" ]] && continue
-            local repo_id
-            repo_id=$(get_repo_id "$url")
-            if is_excluded "$repo_id"; then
-                continue
-            fi
-            if is_direct_dependency "$url"; then
-                echo "${url}|${version}" >> "$FILTERED_PKGS_FILE"
-            fi
-        done < "$RESOLVED_PKGS_FILE"
-    fi
+    while IFS='|' read -r url version; do
+        [[ -z "$url" ]] && continue
+        local repo_id
+        repo_id=$(get_repo_id "$url")
+        if is_excluded "$repo_id"; then
+            continue
+        fi
+        if [[ "$SHOW_ALL" == true ]] || is_direct_dependency "$url"; then
+            echo "${url}|${version}" >> "$FILTERED_PKGS_FILE"
+        fi
+    done < "$RESOLVED_PKGS_FILE"
 
     local pkg_count
     pkg_count=$(grep -c '|' "$FILTERED_PKGS_FILE" 2>/dev/null || echo "0")
