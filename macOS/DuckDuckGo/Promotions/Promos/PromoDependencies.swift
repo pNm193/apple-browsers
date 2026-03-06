@@ -26,4 +26,5 @@ struct PromoDependencies {
     let keyValueStore: ThrowingKeyValueStoring
     let isExternallyActivated: Bool
     let activeRemoteMessageModel: ActiveRemoteMessageModel
+    let defaultBrowserAndDockPromptService: DefaultBrowserAndDockPromptService
 }
