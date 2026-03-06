@@ -51,7 +51,7 @@ public struct TrackerInfo: Encodable {
 
     /// Check whether a C-S-S–reported `pageUrl` belongs to the same page as the
     /// native tab URL.  Exact string match is tried first (fast path); on mismatch
-    /// we fall back to comparing scheme + host + port + normalized path.
+    /// we fall back to comparing scheme + host + port + normalized path + query.
     ///
     /// The fallback is needed because iframe-originated events may report a
     /// top-frame URL whose string representation differs from the native tab URL
@@ -65,6 +65,7 @@ public struct TrackerInfo: Encodable {
             && eventURL.host == tabURL.host
             && eventURL.port == tabURL.port
             && normalizedPath(eventURL.path) == normalizedPath(tabURL.path)
+            && eventURL.query == tabURL.query
     }
 
     private static func normalizedPath(_ path: String) -> String {
