@@ -29,6 +29,7 @@ final class OnboardingIntroViewModelTests: XCTestCase {
     private var pixelReporterMock: OnboardingPixelReporterMock!
     private var onboardingManagerMock: OnboardingManagerMock!
     private var systemSettingsPiPTutorialManager: MockSystemSettingsPiPTutorialManager!
+    private var tutorialSettingsMock: MockTutorialSettings!
     private var appIconProvider: (() -> AppIcon)!
     private var addressBarPositionProvider: (() -> AddressBarPosition)!
 
@@ -39,6 +40,7 @@ final class OnboardingIntroViewModelTests: XCTestCase {
         pixelReporterMock = OnboardingPixelReporterMock()
         onboardingManagerMock = OnboardingManagerMock()
         systemSettingsPiPTutorialManager = MockSystemSettingsPiPTutorialManager()
+        tutorialSettingsMock = MockTutorialSettings(hasSeenOnboarding: false)
         appIconProvider = { .defaultAppIcon }
         addressBarPositionProvider = { .top }
     }
@@ -49,6 +51,7 @@ final class OnboardingIntroViewModelTests: XCTestCase {
         pixelReporterMock = nil
         onboardingManagerMock = nil
         systemSettingsPiPTutorialManager = nil
+        tutorialSettingsMock = nil
         appIconProvider = nil
         addressBarPositionProvider = nil
         super.tearDown()
@@ -505,6 +508,19 @@ final class OnboardingIntroViewModelTests: XCTestCase {
         XCTAssertTrue(pixelReporterMock.didCallMeasureConfirmSkipOnboardingCTAAction)
     }
 
+    func testWhenConfirmSkipOnboardingActionIsCalledThenHasSkippedOnboardingIsSetToTrue() {
+        // GIVEN
+        onboardingManagerMock.onboardingSteps = OnboardingStepsHelper.expectedIPhoneSteps(isReturningUser: true)
+        let sut = makeSUT(currentOnboardingStep: .introDialog(isReturningUser: true))
+        XCTAssertFalse(tutorialSettingsMock.hasSkippedOnboarding)
+
+        // WHEN
+        sut.confirmSkipOnboardingAction()
+
+        // THEN
+        XCTAssertTrue(tutorialSettingsMock.hasSkippedOnboarding)
+    }
+
     func testWhenStartOnboardingActionResumingTrueIsCalledThenPixelReporterMeasureResumeOnboardingCTA() {
         // GIVEN
         onboardingManagerMock.onboardingSteps = OnboardingStepsHelper.expectedIPhoneSteps(isReturningUser: true)
@@ -757,7 +773,8 @@ extension OnboardingIntroViewModelTests {
             currentOnboardingStep: currentOnboardingStep,
             onboardingSearchExperienceProvider: onboardingSearchExperienceProvider,
             appIconProvider: appIconProvider,
-            addressBarPositionProvider: addressBarPositionProvider
+            addressBarPositionProvider: addressBarPositionProvider,
+            tutorialSettings: tutorialSettingsMock
         )
     }
     
