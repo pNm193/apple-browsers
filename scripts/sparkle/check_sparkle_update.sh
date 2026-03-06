@@ -118,10 +118,17 @@ main() {
     echo "Latest Sparkle version:  ${latest}"
 
     bump_type=$(compare_versions "$current" "$latest")
+    local output="${GITHUB_OUTPUT:-/dev/null}"
 
     if [[ "$bump_type" == "up-to-date" ]]; then
         echo "Sparkle is already up-to-date."
-        echo "update_available=false" >> "${GITHUB_OUTPUT:-/dev/null}"
+        echo "update_available=false" >> "$output"
+        exit 0
+    fi
+
+    if [[ "$bump_type" == "unknown" ]]; then
+        echo "::warning::Could not determine update type from versions '${current}' and '${latest}'. Skipping automated update."
+        echo "update_available=false" >> "$output"
         exit 0
     fi
 
@@ -132,17 +139,18 @@ main() {
     release_notes=$(collect_release_notes "$current" "$latest")
 
     # Export outputs for the workflow
-    local output="${GITHUB_OUTPUT:-/dev/null}"
     echo "update_available=true" >> "$output"
     echo "current_version=${current}" >> "$output"
     echo "latest_version=${latest}" >> "$output"
     echo "bump_type=${bump_type}" >> "$output"
 
     # Multi-line release notes output
+    local release_notes_delimiter
+    release_notes_delimiter=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
     {
-        echo "release_notes<<RELEASE_NOTES_EOF"
+        echo "release_notes<<${release_notes_delimiter}"
         echo "$release_notes"
-        echo "RELEASE_NOTES_EOF"
+        echo "${release_notes_delimiter}"
     } >> "$output"
 
     if [[ "${DRY_RUN:-0}" == "1" ]]; then
