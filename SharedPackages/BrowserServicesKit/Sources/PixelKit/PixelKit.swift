@@ -555,9 +555,6 @@ public final class PixelKit {
         _ callBackOnMainThread: Bool,
         _ frequency: Frequency,
         _ onComplete: @escaping CompletionBlock) {
-#if DEBUG
-            Self.writeValidationPixel(pixelName: pixelName, parameters: parameters)
-#endif
             printDebugInfo(pixelName: pixelName, frequency: frequency, parameters: parameters, skipped: false)
             guard !dryRun else {
                 // simulate server response time for Dry Run mode
@@ -566,6 +563,9 @@ public final class PixelKit {
                 }
                 return
             }
+#if DEBUG
+            Self.writeValidationPixel(pixelName: pixelName, parameters: parameters)
+#endif
             fireRequest(pixelName, headers, parameters, allowedQueryReservedCharacters, callBackOnMainThread, onComplete)
         }
 
