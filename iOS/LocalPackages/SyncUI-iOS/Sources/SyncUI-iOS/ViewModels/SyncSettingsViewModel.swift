@@ -188,19 +188,23 @@ public class SyncSettingsViewModel: ObservableObject {
         guard enabled != isAutoRestoreEnabled else { return }
         guard !isAutoRestoreUpdating else { return }
 
+        let previousValue = isAutoRestoreEnabled
+        isAutoRestoreEnabled = enabled
         isAutoRestoreUpdating = true
         Task { @MainActor [weak self] in
             guard let self else { return }
             defer { self.isAutoRestoreUpdating = false }
 
-            guard await self.commonAuthenticate() else { return }
+            guard await self.commonAuthenticate() else {
+                self.isAutoRestoreEnabled = previousValue
+                return
+            }
             do {
                 try self.autoRestoreProvider.persistDecision(enabled)
             } catch {
+                self.isAutoRestoreEnabled = previousValue
                 return
             }
-
-            self.isAutoRestoreEnabled = enabled
         }
     }
 
