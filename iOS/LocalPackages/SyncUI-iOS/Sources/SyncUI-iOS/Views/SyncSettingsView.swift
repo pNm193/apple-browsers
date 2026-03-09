@@ -120,7 +120,10 @@ public struct SyncSettingsView: View {
             .navigationTitle(UserText.syncTitle)
             .applyListStyle()
             .environmentObject(model)
-            .alert(isPresented: $model.shouldShowPasscodeRequiredAlert) {
+            .alert(isPresented: Binding(
+                get: { model.shouldShowPasscodeRequiredAlert && !model.isAutoRestoreReadyViewVisible },
+                set: { model.shouldShowPasscodeRequiredAlert = $0 }
+            )) {
                 Alert(
                     title: Text(UserText.syncPasscodeRequiredAlertTitle),
                     message: Text(UserText.syncPasscodeRequiredAlertMessage),

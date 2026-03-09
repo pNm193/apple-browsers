@@ -135,6 +135,7 @@ public class SyncSettingsViewModel: ObservableObject {
     @Published public var isSyncWithSetUpSheetVisible: Bool = false
 
     @Published var shouldShowPasscodeRequiredAlert: Bool = false
+    @Published var isAutoRestoreReadyViewVisible: Bool = false
 
     public let isAutoRestoreFeatureAvailable: Bool
     @Published public var isAutoRestoreEnabled: Bool = false

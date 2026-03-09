@@ -100,6 +100,12 @@ public struct AutoRestoreReadyView: View {
             }
         }
         .background(Color(designSystemColor: .backgroundSheets))
+        .onAppear {
+            model.isAutoRestoreReadyViewVisible = true
+        }
+        .onDisappear {
+            model.isAutoRestoreReadyViewVisible = false
+        }
         .alert(isPresented: $model.shouldShowPasscodeRequiredAlert) {
             Alert(
                 title: Text(UserText.syncPasscodeRequiredAlertTitle),
