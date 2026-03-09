@@ -340,9 +340,11 @@ public final class AutomationServerCore {
         var headerSection = httpRequest
 
         for marker in headerEndMarkers {
-            if let parts = httpRequest.components(separatedBy: marker).first {
-                headerSection = parts
-                break
+            if let headerEndRange = httpRequest.range(of: marker) {
+                let candidateHeaderSection = String(httpRequest[..<headerEndRange.lowerBound])
+                if candidateHeaderSection.count < headerSection.count {
+                    headerSection = candidateHeaderSection
+                }
             }
         }
 
@@ -474,7 +476,6 @@ public final class AutomationServerCore {
                 return .failure(.jsonEncodingFailed)
             }
             do {
-                let jsonDecoder = JSONDecoder()
                 if let decodedArgs = try JSONSerialization.jsonObject(with: argsData, options: []) as? [String: Any] {
                     args = decodedArgs
                 } else {
