@@ -472,6 +472,8 @@ final class NavigationBarViewController: NSViewController {
         listenToPasswordManagerNotifications()
         listenToMessageNotifications()
         listenToFeedbackFormNotifications()
+        subscribeToAIChatSidebarChanges()
+        subscribeToAIChatMenuConfigChanges()
 
         updateDownloadsButton(source: .default)
         updatePasswordManagementButton()

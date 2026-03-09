@@ -63,6 +63,7 @@ final class MainViewController: NSViewController {
     let downloadManager: FileDownloadManagerProtocol
     let isBurner: Bool
     let pinningManager: PinningManager
+    let duckAIChromeButtonsVisibilityManager: DuckAIChromeButtonsVisibilityManaging = LocalDuckAIChromeButtonsVisibilityManager()
 
     private var addressBarBookmarkIconVisibilityCancellable: AnyCancellable?
     private var selectedTabViewModelCancellable: AnyCancellable?
