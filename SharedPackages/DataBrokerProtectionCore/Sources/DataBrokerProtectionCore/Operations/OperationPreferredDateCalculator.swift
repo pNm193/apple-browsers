@@ -39,7 +39,7 @@ struct OperationPreferredDateCalculator {
         let lastOptOutEvents = optOutsHistoryEvents.compactMap { $0.last }
         let lastScanEvent = scanHistoryEvents.last
 
-        if isDeprecated && lastOptOutEvents.allSatisfy({ $0.isOptOutClearEvent() }) {
+        if isDeprecated && !optOutsHistoryEvents.contains(where: { $0.isEmpty }) && lastOptOutEvents.allSatisfy({ $0.isOptOutClearEvent() }) {
             // if the broker is deprecated and all opt outs have either been confirmed or removed by the user, this is the only case in which we don't want to scan again
             return nil
         }
