@@ -390,6 +390,30 @@ final class SyncSettingsViewModelTests: XCTestCase {
         XCTAssertEqual(delegate.showAutoRestoreReadyCallCount, 0)
     }
 
+    func testWhenAutoRestoreManualRecoveryShownAndNoPreservedAccountPromptNeededThenPixelNotFired() {
+        let autoRestoreProvider = MockSyncAutoRestoreHandler()
+        let delegate = MockSyncSettingsViewModelDelegate()
+        let sut = makeSut(autoRestoreProvider: autoRestoreProvider, delegate: delegate)
+
+        sut.autoRestoreManualRecoveryShown()
+
+        XCTAssertTrue(delegate.autoRestorePixelEvents.isEmpty)
+    }
+
+    func testWhenAutoRestoreManualRecoveryShownAndPreservedAccountPromptNeededThenManualRecoveryPixelFired() {
+        let autoRestoreProvider = MockSyncAutoRestoreHandler()
+        let delegate = MockSyncSettingsViewModelDelegate()
+        delegate.isPreservedAccountPromptNeededValue = true
+        let sut = makeSut(autoRestoreProvider: autoRestoreProvider, delegate: delegate)
+
+        sut.autoRestoreManualRecoveryShown()
+
+        XCTAssertEqual(delegate.autoRestorePixelEvents.count, 1)
+        guard case .manualRecoveryShown = delegate.autoRestorePixelEvents[0] else {
+            return XCTFail("Expected manualRecoveryShown pixel")
+        }
+    }
+
     func testWhenContinueRecoverFlowThenRecoveryCodeEntryIsShownWithoutAuthentication() {
         let autoRestoreProvider = MockSyncAutoRestoreHandler()
         let delegate = MockSyncSettingsViewModelDelegate()
@@ -453,6 +477,7 @@ private final class MockSyncSettingsViewModelDelegate: SyncManagementViewModelDe
     var showRecoveringDataAutoRestoreCallCount = 0
     var showRecoveryCodeEntryCallCount = 0
     var showSyncWithAnotherDeviceCallCount = 0
+    var autoRestorePixelEvents: [SyncSettingsViewModel.AutoRestorePixelEvent] = []
     var onShowAutoRestoreReady: (() -> Void)?
     var onShowRecoveringDataAutoRestore: (() -> Void)?
     var onShowRecoveryCodeEntry: (() -> Void)?
@@ -515,6 +540,9 @@ private final class MockSyncSettingsViewModelDelegate: SyncManagementViewModelDe
     func launchAutofillCreditCardsViewController() {}
     func showOtherPlatformLinks() {}
     func fireOtherPlatformLinksPixel(event: SyncSettingsViewModel.PlatformLinksPixelEvent, with source: SyncSettingsViewModel.PlatformLinksPixelSource) {}
+    func fireAutoRestorePixel(event: SyncSettingsViewModel.AutoRestorePixelEvent) {
+        autoRestorePixelEvents.append(event)
+    }
     func shareLink(for url: URL, with message: String, from rect: CGRect) {}
 }
 

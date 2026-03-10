@@ -245,6 +245,7 @@ public class SyncSettingsViewModel: ObservableObject {
     }
 
     func autoRestoreManualRecoveryShown() {
+        guard delegate?.isPreservedAccountPromptNeeded() == true else { return }
         delegate?.fireAutoRestorePixel(event: .manualRecoveryShown)
     }
 
