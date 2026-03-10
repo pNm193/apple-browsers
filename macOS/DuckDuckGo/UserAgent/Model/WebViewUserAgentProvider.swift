@@ -20,12 +20,9 @@ import Foundation
 
 enum WebViewUserAgentProvider {
 
-    private static let fallbackSafariVersion = "14.1.2"
-    private static let fallbackWebKitVersion = "605.1.15"
-
     static let applicationNameForUserAgent: String = {
-        let safariVersion = SafariVersionReader.getVersion() ?? fallbackSafariVersion
-        let webKitVersion = WebKitVersionProvider.getVersion() ?? fallbackWebKitVersion
+        let safariVersion = UserAgentVersionProvider.detectedSafariVersion ?? UserAgentVersionProvider.fallbackSafariVersion
+        let webKitVersion = UserAgentVersionProvider.detectedWebKitVersion ?? UserAgentVersionProvider.fallbackWebKitVersion
         return "Version/\(safariVersion) Safari/\(webKitVersion)"
     }()
 

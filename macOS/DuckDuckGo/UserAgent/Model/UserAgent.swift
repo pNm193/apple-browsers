@@ -24,14 +24,14 @@ extension UserAgent {
 
     // MARK: - Fallback versions
 
-    static let fallbackSafariVersion = "14.1.2"
-    static let fallbackWebKitVersion = "605.1.15"
+    static let fallbackSafariVersion = UserAgentVersionProvider.fallbackSafariVersion
+    static let fallbackWebKitVersion = UserAgentVersionProvider.fallbackWebKitVersion
     static let fallbackWebViewDefault = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)"
 
     // MARK: - Loaded versions
 
     static let safariVersion: String = {
-        guard let version = SafariVersionReader.getVersion() else {
+        guard let version = UserAgentVersionProvider.detectedSafariVersion else {
             assertionFailure("Couldn't get version of Safari")
             return fallbackSafariVersion
         }
@@ -39,7 +39,7 @@ extension UserAgent {
     }()
 
     static let webKitVersion: String = {
-        guard let version = WebKitVersionProvider.getVersion() else {
+        guard let version = UserAgentVersionProvider.detectedWebKitVersion else {
             assertionFailure("Couldn't get version of WebKit")
             return fallbackWebKitVersion
         }

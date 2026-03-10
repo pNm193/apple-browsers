@@ -33,3 +33,13 @@ struct WebKitVersionProvider {
     }
 
 }
+
+enum UserAgentVersionProvider {
+
+    static let fallbackSafariVersion = "14.1.2"
+    static let fallbackWebKitVersion = "605.1.15"
+
+    static let detectedSafariVersion = SafariVersionReader.getVersion()
+    static let detectedWebKitVersion = WebKitVersionProvider.getVersion()
+
+}
