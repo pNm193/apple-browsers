@@ -40,7 +40,13 @@ struct StandardApplicationBuildType: ApplicationBuildType {
 #endif
     }
 
-    let isReviewBuild: Bool = Bundle.main.bundleIdentifier?.hasSuffix(".review") ?? false
-    let isAlphaBuild: Bool = Bundle.main.bundleIdentifier?.hasSuffix(".alpha") ?? false
+    let isReviewBuild: Bool = {
+        guard let bundleID = Bundle.main.bundleIdentifier else { return false }
+        return bundleID.hasSuffix(".review") || bundleID.contains(".review.")
+    }()
+    let isAlphaBuild: Bool = {
+        guard let bundleID = Bundle.main.bundleIdentifier else { return false }
+        return bundleID.hasSuffix(".alpha") || bundleID.contains(".alpha.")
+    }()
 
 }
