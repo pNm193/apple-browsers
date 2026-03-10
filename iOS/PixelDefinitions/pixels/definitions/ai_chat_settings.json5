@@ -46,13 +46,15 @@
         "owners": ["Bunn"],
         "triggers": ["other"],
         "suffixes": ["platform", "form_factor"],
-        "parameters": ["appVersion"]
+        "parameters": ["appVersion"],
+        "expires": "2026-09-10"
     },
     "m_aichat_cleared_with_setting_off": {
         "description": "Fired when Duck.ai chats disappear after fire button but the autoClearAIChatHistory setting is OFF. Used to diagnose reports of chats disappearing unexpectedly.",
         "owners": ["Bunn"],
         "triggers": ["other"],
         "suffixes": ["platform", "form_factor"],
-        "parameters": ["appVersion"]
+        "parameters": ["appVersion"],
+        "expires": "2026-09-10"
     }
 }
