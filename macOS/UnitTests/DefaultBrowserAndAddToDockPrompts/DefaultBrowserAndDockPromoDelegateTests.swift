@@ -185,6 +185,7 @@ final class DefaultBrowserAndDockPromoDelegateTests: XCTestCase {
         // GIVEN
         let expectedType = DefaultBrowserAndDockPromptPresentationType.active(.banner)
         coordinator.eligiblePrompt.send(expectedType)
+        coordinator.getPromptTypeResult = expectedType
         let delegate = makeDelegate(type: expectedType)
 
         // WHEN
@@ -195,6 +196,7 @@ final class DefaultBrowserAndDockPromoDelegateTests: XCTestCase {
 
         // THEN
         XCTAssertEqual(presenter.tryToShowPromptCallCount, 1)
+        XCTAssertEqual(presenter.lastForceShowType, expectedType)
         XCTAssertEqual(result, .ignored(cooldown: 1))
     }
 
@@ -202,6 +204,7 @@ final class DefaultBrowserAndDockPromoDelegateTests: XCTestCase {
         // GIVEN - banner delegate waiting
         let expectedType = DefaultBrowserAndDockPromptPresentationType.active(.banner)
         coordinator.eligiblePrompt.send(expectedType)
+        coordinator.getPromptTypeResult = expectedType
         let delegate = makeDelegate(type: expectedType)
 
         // WHEN - dismiss popover (different type)
@@ -228,6 +231,7 @@ final class DefaultBrowserAndDockPromoDelegateTests: XCTestCase {
         // GIVEN
         let expectedType = DefaultBrowserAndDockPromptPresentationType.active(.banner)
         coordinator.eligiblePrompt.send(expectedType)
+        coordinator.getPromptTypeResult = expectedType
         let delegate = makeDelegate(type: expectedType)
 
         let showTask = Task { await delegate.show(history: PromoHistoryRecord(id: "test")) }
@@ -242,6 +246,38 @@ final class DefaultBrowserAndDockPromoDelegateTests: XCTestCase {
         XCTAssertEqual(presenter.dismissedPromptType, expectedType)
 
         _ = await showTask.value
+    }
+
+    func testWhenShowCalledAndCoordinatorPromptTypeIsNilThenReturnsNoChange() async {
+        // GIVEN
+        let expectedType = DefaultBrowserAndDockPromptPresentationType.active(.banner)
+        coordinator.eligiblePrompt.send(expectedType)
+        coordinator.getPromptTypeResult = nil
+        let delegate = makeDelegate(type: expectedType)
+
+        // WHEN
+        let result = await delegate.show(history: PromoHistoryRecord(id: "test"))
+
+        // THEN
+        XCTAssertEqual(result, .noChange)
+        XCTAssertEqual(presenter.tryToShowPromptCallCount, 0)
+    }
+
+    func testWhenShowCalledAndHostCannotPresentPromptsThenReturnsNoChange() async {
+        // GIVEN
+        let expectedType = DefaultBrowserAndDockPromptPresentationType.active(.banner)
+        coordinator.eligiblePrompt.send(expectedType)
+        coordinator.getPromptTypeResult = expectedType
+        let uiHosting = MockDefaultBrowserAndDockPromptUIHosting()
+        uiHosting.canShowPrompts = false
+        let delegate = makeDelegate(type: expectedType, uiHosting: uiHosting)
+
+        // WHEN
+        let result = await delegate.show(history: PromoHistoryRecord(id: "test"))
+
+        // THEN
+        XCTAssertEqual(result, .noChange)
+        XCTAssertEqual(presenter.tryToShowPromptCallCount, 0)
     }
 
     func testWhenHideCalledWithPendingContinuationThenReturnsNoChange() async {
@@ -262,6 +298,12 @@ final class DefaultBrowserAndDockPromoDelegateTests: XCTestCase {
 }
 
 private final class MockDefaultBrowserAndDockPromptUIHosting: DefaultBrowserAndDockPromptUIHosting {
+    var canShowPrompts = true
+
+    func canShowDefaultBrowserAndDockPrompts() -> Bool {
+        canShowPrompts
+    }
+
     func providePopoverAnchor() -> NSView? {
         return nil
     }

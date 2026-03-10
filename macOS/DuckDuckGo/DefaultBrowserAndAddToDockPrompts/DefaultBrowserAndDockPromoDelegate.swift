@@ -65,19 +65,22 @@ final class DefaultBrowserAndDockPromoDelegate: PromoDelegate {
 
     @MainActor
     func show(history: PromoHistoryRecord, force: Bool) async -> PromoResult {
-        guard let uiHosting = uiHosting(), (isEligible || force) else {
+        guard let uiHosting = uiHosting(), uiHosting.canShowDefaultBrowserAndDockPrompts() else {
             return .noChange
+        }
+
+        let showType: DefaultBrowserAndDockPromptPresentationType
+        if force {
+            showType = type
+        } else {
+            guard isEligible, coordinator.getPromptType() == type else {
+                return .noChange
+            }
+            showType = type
         }
 
         return await withCheckedContinuation { continuation in
             showContinuation = continuation
-
-            presenter.tryToShowPrompt(
-                popoverAnchorProvider: { uiHosting.providePopoverAnchor() },
-                bannerViewHandler: { uiHosting.addSetAsDefaultBanner($0) },
-                inactiveUserModalWindowProvider: { uiHosting.provideModalAnchor() },
-                forceShowType: force ? type : nil
-            )
 
             coordinator.promptDismissedPublisher
                 .filter { $0.0 == self.type }
@@ -88,6 +91,13 @@ final class DefaultBrowserAndDockPromoDelegate: PromoDelegate {
                     self?.showContinuation = nil
                 }
                 .store(in: &cancellables)
+
+            presenter.tryToShowPrompt(
+                popoverAnchorProvider: { uiHosting.providePopoverAnchor() },
+                bannerViewHandler: { uiHosting.addSetAsDefaultBanner($0) },
+                inactiveUserModalWindowProvider: { uiHosting.provideModalAnchor() },
+                forceShowType: showType
+            )
         }
     }
 

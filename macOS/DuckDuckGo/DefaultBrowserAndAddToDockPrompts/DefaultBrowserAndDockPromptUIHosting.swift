@@ -21,6 +21,9 @@ import AppKit
 /// Protocol for view controllers that can host default browser/dock prompts.
 /// Used by the presenter's async show methods when driven by PromoService.
 protocol DefaultBrowserAndDockPromptUIHosting: AnyObject {
+    /// Whether this host can currently present default browser/dock prompts.
+    func canShowDefaultBrowserAndDockPrompts() -> Bool
+
     /// Anchor view for the popover (address bar or bookmarks bar).
     func providePopoverAnchor() -> NSView?
 
@@ -29,4 +32,10 @@ protocol DefaultBrowserAndDockPromptUIHosting: AnyObject {
 
     /// Window to present the inactive user modal sheet over.
     func provideModalAnchor() -> NSWindow?
+}
+
+extension DefaultBrowserAndDockPromptUIHosting {
+    func canShowDefaultBrowserAndDockPrompts() -> Bool {
+        true
+    }
 }

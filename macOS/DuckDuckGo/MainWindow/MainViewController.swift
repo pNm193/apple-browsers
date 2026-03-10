@@ -1341,6 +1341,10 @@ extension MainViewController: AIChatOmnibarControllerDelegate {
 // MARK: - DefaultBrowserAndDockPromptUIHosting
 
 extension MainViewController: DefaultBrowserAndDockPromptUIHosting {
+    func canShowDefaultBrowserAndDockPrompts() -> Bool {
+        !isInPopUpWindow
+    }
+
     func providePopoverAnchor() -> NSView? {
         getSourceViewToShowSetAsDefaultAndAddToDockPopover()
     }

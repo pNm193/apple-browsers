@@ -26,6 +26,7 @@ final class DefaultBrowserAndDockPromptPresentingMock: DefaultBrowserAndDockProm
     private(set) var tryToShowPromptCallCount = 0
     private(set) var allPromptsDismissed = false
     private(set) var dismissedPromptType: DefaultBrowserAndDockPromptPresentationType?
+    private(set) var lastForceShowType: DefaultBrowserAndDockPromptPresentationType?
 
     var bannerDismissedPublisher: AnyPublisher<Void, Never> {
         bannerSubject.eraseToAnyPublisher()
@@ -45,7 +46,9 @@ final class DefaultBrowserAndDockPromptPresentingMock: DefaultBrowserAndDockProm
 
     func tryToShowPrompt(popoverAnchorProvider: @escaping () -> NSView?,
                          bannerViewHandler: @escaping (BannerMessageViewController) -> Void,
-                         inactiveUserModalWindowProvider: @escaping () -> NSWindow?) {
+                         inactiveUserModalWindowProvider: @escaping () -> NSWindow?,
+                         forceShowType: DefaultBrowserAndDockPromptPresentationType?) {
         tryToShowPromptCallCount += 1
+        lastForceShowType = forceShowType
     }
 }
