@@ -100,6 +100,15 @@
       }
     },
     {
+      "identity" : "native-apps-ducksans",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:duckduckgo/native-apps-ducksans.git",
+      "state" : {
+        "branch" : "alessandro/apple-integration",
+        "revision" : "5a51e96dc9cfb786c711ce595a7e0b8522ac789b"
+      }
+    },
+    {
       "identity" : "ohhttpstubs",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/AliSoftware/OHHTTPStubs.git",
