@@ -89,7 +89,7 @@ final class DefaultBrowserAndDockPromoDelegate: PromoDelegate {
             )
 
             coordinator.promptDismissedPublisher
-                .filter { $0.0 == self.type }
+                .filter { [type = self.type] in $0.0 == type }
                 .first()
                 .receive(on: DispatchQueue.main)
                 .sink { [weak self] _, result in
