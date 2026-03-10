@@ -192,11 +192,19 @@ public final class DefaultWideEventSender: WideEventSending {
 
         postRequestHandler(Self.postEndpoint, jsonData, headers) { success, error in
             if success {
-#if DEBUG || REVIEW || ALPHA
-                Self.logger.info("Wide event POST request skipped due to non-release build configuration")
+#if DEBUG
+                let isDebugBuild = true
 #else
-                Self.logger.info("Wide event POST request sent successfully")
+                let isDebugBuild = false
 #endif
+                let isReviewBuild = Bundle.main.bundleIdentifier?.contains(".review") ?? false
+                let isAlphaBuild = Bundle.main.bundleIdentifier?.contains(".alpha") ?? false
+
+                if isDebugBuild || isReviewBuild || isAlphaBuild {
+                    Self.logger.info("Wide event POST request skipped due to non-release build configuration")
+                } else {
+                    Self.logger.info("Wide event POST request sent successfully")
+                }
             } else {
                 Self.logger.error("Wide event POST request failed: \(String(describing: error), privacy: .public)")
             }
@@ -269,12 +277,21 @@ public final class DefaultWideEventSender: WideEventSending {
         headers: [String: String],
         onComplete: @escaping (Bool, Error?) -> Void
     ) {
-#if DEBUG || REVIEW || ALPHA
-        // Avoid sending real POST events when running debug mode, since we can't talk to the staging environment from
-        // the client environment directly:
-        onComplete(true, nil)
-        return
+#if DEBUG
+        let isDebugBuild = true
 #else
+        let isDebugBuild = false
+#endif
+        let isReviewBuild = Bundle.main.bundleIdentifier?.contains(".review") ?? false
+        let isAlphaBuild = Bundle.main.bundleIdentifier?.contains(".alpha") ?? false
+
+        if isDebugBuild || isReviewBuild || isAlphaBuild {
+            // Avoid sending real POST events when running debug mode, since we can't talk to the staging environment from
+            // the client environment directly:
+            onComplete(true, nil)
+            return
+        }
+
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.httpBody = body
@@ -291,6 +308,5 @@ public final class DefaultWideEventSender: WideEventSending {
 
             onComplete(success, error)
         }.resume()
-#endif
     }
 }
