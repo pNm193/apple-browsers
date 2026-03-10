@@ -417,10 +417,19 @@ extension SyncSettingsViewController: SyncManagementViewModelDelegate {
         case .manualRecoveryShown:
             Pixel.fire(pixel: .syncAutoRestoreSettingsManualRecoveryShown)
         case .readyRestoreTapped:
-            Pixel.fire(pixel: .syncAutoRestoreSettingsRestoreTapped, withAdditionalParameters: autoRestorePromptSourceParameters)
+            fireAutoRestoreReadyActionPixel(.syncAutoRestoreSettingsRestoreTapped)
         case .readySkipRestoreTapped:
-            Pixel.fire(pixel: .syncAutoRestoreSettingsSkipRestoreTapped, withAdditionalParameters: autoRestorePromptSourceParameters)
+            fireAutoRestoreReadyActionPixel(.syncAutoRestoreSettingsSkipRestoreTapped)
         }
+    }
+
+    private func fireAutoRestoreReadyActionPixel(_ pixel: Pixel.Event) {
+        guard let autoRestorePromptSource else {
+            assertionFailure("Auto-restore prompt source is missing when firing a ready action pixel")
+            Logger.sync.error("[Sync Auto Restore] Missing prompt source when firing a ready action pixel")
+            return
+        }
+        Pixel.fire(pixel: pixel, withAdditionalParameters: [PixelParameters.source: autoRestorePromptSource.rawValue])
     }
 
     func showPreparingSync() async {
