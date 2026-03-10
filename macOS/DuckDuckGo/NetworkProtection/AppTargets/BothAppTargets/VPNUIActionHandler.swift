@@ -17,6 +17,7 @@
 //
 
 import AppLauncher
+import Common
 import Foundation
 import VPN
 import NetworkProtectionIPC
@@ -68,6 +69,7 @@ extension VPNUIActionHandler: VPNUIActionHandling {
 
     func moveAppToApplications() async {
 #if !DEBUG
+        guard !AppVersion.isAppStoreBuild else { return }
         await vpnURLEventHandler.moveAppToApplicationsFolder()
 #endif
     }

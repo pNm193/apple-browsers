@@ -25,6 +25,7 @@ protocol ApplicationBuildType {
     var isDebugBuild: Bool { get }
     var isReviewBuild: Bool { get }
     var isAlphaBuild: Bool { get }
+    var isExperimentalBuild: Bool { get }
 }
 
 struct StandardApplicationBuildType: ApplicationBuildType {
@@ -42,5 +43,6 @@ struct StandardApplicationBuildType: ApplicationBuildType {
 
     let isReviewBuild: Bool = Bundle.main.bundleIdentifier?.hasSuffix(".review") ?? false
     let isAlphaBuild: Bool = Bundle.main.bundleIdentifier?.hasSuffix(".alpha") ?? false
+    let isExperimentalBuild: Bool = Bundle.main.bundleIdentifier?.hasSuffix(".experimental") ?? false
 
 }

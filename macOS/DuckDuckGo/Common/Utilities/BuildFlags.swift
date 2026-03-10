@@ -20,7 +20,7 @@ enum BuildFlags {
 
     static var isProductionBuild: Bool {
         let buildType = StandardApplicationBuildType()
-        if buildType.isDebugBuild || buildType.isReviewBuild || buildType.isAlphaBuild {
+        if buildType.isDebugBuild || buildType.isReviewBuild || buildType.isAlphaBuild || buildType.isExperimentalBuild {
             return false
         } else {
             return true
