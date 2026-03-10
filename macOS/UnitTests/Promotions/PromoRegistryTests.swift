@@ -48,7 +48,9 @@ final class PromoRegistryTests: XCTestCase {
             internalUserDecider: DefaultInternalUserDecider(),
             isExternallyActivated: false,
             activeRemoteMessageModel: activeRemoteMessageModel,
-            defaultBrowserAndDockPromptService: defaultBrowserAndDockPromptService)
+            defaultBrowserAndDockPromptService: defaultBrowserAndDockPromptService,
+            sessionRestoreCoordinator: SessionRestorePromptCoordinatorMock()
+        )
         let promoService = PromoServiceFactory.makePromoService(dependencies: dependencies)
 
         let ids = promoService.promos.map(\.id)
