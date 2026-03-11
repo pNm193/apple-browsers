@@ -52,8 +52,8 @@ public struct ContentScopePrivacyConfigurationJSONGenerator: CustomisedPrivacyCo
 
         var features = config.features
 
-        if let dataSource = trackerProtectionDataSource {
-            features = injectTrackerProtectionSettings(into: features, from: dataSource)
+        if trackerProtectionDataSource != nil {
+            features = injectTrackerProtectionSettings(into: features)
         }
 
         let newConfig = PrivacyConfigurationData(features: features, unprotectedTemporary: config.unprotectedTemporary, trackerAllowlist: config.trackerAllowlist, version: config.version)
@@ -65,8 +65,7 @@ public struct ContentScopePrivacyConfigurationJSONGenerator: CustomisedPrivacyCo
         )
     }
 
-    private func injectTrackerProtectionSettings(into features: [String: PrivacyConfigurationData.PrivacyFeature],
-                                                 from _: TrackerProtectionDataSource) -> [String: PrivacyConfigurationData.PrivacyFeature] {
+    private func injectTrackerProtectionSettings(into features: [String: PrivacyConfigurationData.PrivacyFeature]) -> [String: PrivacyConfigurationData.PrivacyFeature] {
         var mutableFeatures = features
 
         let existingFeature = mutableFeatures["trackerProtection"]
