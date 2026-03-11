@@ -588,8 +588,6 @@ class MainViewController: UIViewController {
             loadInitialViewIfNeeded()
         }
 
-        guard hasLoadedInitialView else { return }
-
         view.layoutIfNeeded()
         removeStartupOnboardingCoverViewIfNeeded()
     }
