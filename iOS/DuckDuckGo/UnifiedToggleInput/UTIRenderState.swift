@@ -34,4 +34,17 @@ struct UTIRenderState: Equatable {
     var headerDisplayMode: UnifiedInputContentContainerViewController.HeaderDisplayMode
     var contentInputMode: TextEntryMode
     var inputMode: TextEntryMode
+
+    var viewConfig: UTIViewConfig {
+        UTIViewConfig(
+            isExpanded: isExpanded,
+            cardPosition: cardPosition,
+            usesOmnibarMargins: usesOmnibarMargins,
+            showsDismissButton: showsDismissButton,
+            isToolbarSubmitHidden: isToolbarSubmitHidden,
+            showsToggle: showsToggle,
+            inactiveAppearance: inactiveAppearance,
+            inputMode: inputMode
+        )
+    }
 }
