@@ -871,7 +871,7 @@ final class Fire: FireProtocol {
                         return windowController.mainViewController.aiChatCoordinator
                     }
                 }
-                return windowControllersManager.mainWindowControllers.first?.mainViewController.aiChatCoordinator
+                return nil
             }
 
             uniqueTabIDs.forEach { tabID in
