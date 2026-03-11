@@ -34,14 +34,14 @@ struct PromoServiceFactory {
 
         let dateProvider: () -> Date
         let resetDebugDate: (() -> Void)?
-        if dependencies.internalUserDecider.isInternalUser {
-            let debugSimulatedDateStore = DebugSimulatedDateStore(keyValueStore: dependencies.keyValueStore)
-            dateProvider = { debugSimulatedDateStore.simulatedDate ?? Date() }
-            resetDebugDate = { debugSimulatedDateStore.reset() }
-        } else {
-            dateProvider = Date.init
-            resetDebugDate = nil
-        }
+#if DEBUG || REVIEW
+        let debugSimulatedDateStore = DebugSimulatedDateStore(keyValueStore: dependencies.keyValueStore)
+        dateProvider = { debugSimulatedDateStore.simulatedDate ?? Date() }
+        resetDebugDate = { debugSimulatedDateStore.reset() }
+#else
+        dateProvider = Date.init
+        resetDebugDate = nil
+#endif
 
         return PromoService(
             promos: promos,

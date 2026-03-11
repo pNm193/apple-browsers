@@ -72,6 +72,8 @@ final class DefaultBrowserAndDockPromoDelegate: PromoDelegate {
         }
 
         return await withCheckedContinuation { continuation in
+            showContinuation?.resume(returning: .noChange)
+            showContinuation = nil
             cancellables.removeAll()
             showContinuation = continuation
 
