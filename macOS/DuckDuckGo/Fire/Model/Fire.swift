@@ -856,10 +856,10 @@ final class Fire: FireProtocol {
             }
         }
 
-        func closeFloatingAIChatWindows(for tabIDs: [TabIdentifier]) {
+        func closeFloatingAIChatWindows(for tabIDs: [TabIdentifier], in windowController: MainWindowController?) {
             let uniqueTabIDs = Set(tabIDs)
             guard !uniqueTabIDs.isEmpty,
-                  let aiChatCoordinator = windowControllersManager.mainWindowControllers.first?.mainViewController.aiChatCoordinator else {
+                  let aiChatCoordinator = windowController?.mainViewController.aiChatCoordinator else {
                 return
             }
             uniqueTabIDs.forEach { tabID in
@@ -877,7 +877,10 @@ final class Fire: FireProtocol {
             assert(tabViewModel === tabCollectionViewModel.selectedTabViewModel)
             if shouldClose {
                 let startTime = CACurrentMediaTime()
-                closeFloatingAIChatWindows(for: [tabViewModel.tab.uuid])
+                let windowController = windowControllersManager.mainWindowControllers.first {
+                    $0.mainViewController.tabCollectionViewModel === tabCollectionViewModel
+                }
+                closeFloatingAIChatWindows(for: [tabViewModel.tab.uuid], in: windowController)
 
                 if tabCollectionViewModel.pinnedTabsManager?.isTabPinned(tabViewModel.tab) ?? false {
                     let tab = replacementPinnedTab(from: tabViewModel.tab)
@@ -902,7 +905,10 @@ final class Fire: FireProtocol {
                 let startTime = CACurrentMediaTime()
                 let unpinnedTabIDs = tabCollectionViewModel.tabCollection.tabs.map(\.uuid)
                 let pinnedTabIDs = tabCollectionViewModel.pinnedTabsManager?.tabCollection.tabs.map(\.uuid) ?? []
-                closeFloatingAIChatWindows(for: unpinnedTabIDs + pinnedTabIDs)
+                let windowController = windowControllersManager.mainWindowControllers.first {
+                    $0.mainViewController.tabCollectionViewModel === tabCollectionViewModel
+                }
+                closeFloatingAIChatWindows(for: unpinnedTabIDs + pinnedTabIDs, in: windowController)
                 // If closing last Window: Insert a new tab to prevent key window closing:
                 var insertedTabIndex: Int?
                 if windowControllersManager.mainWindowControllers.count == 1 {
@@ -925,7 +931,7 @@ final class Fire: FireProtocol {
                 let tabCollectionViewModel = windowController.mainViewController.tabCollectionViewModel
                 let unpinnedTabIDs = tabCollectionViewModel.tabCollection.tabs.map(\.uuid)
                 let pinnedTabIDs = tabCollectionViewModel.pinnedTabsManager?.tabCollection.tabs.map(\.uuid) ?? []
-                closeFloatingAIChatWindows(for: unpinnedTabIDs + pinnedTabIDs)
+                closeFloatingAIChatWindows(for: unpinnedTabIDs + pinnedTabIDs, in: windowController)
                 // If closing all Tabs/Windows: Insert a new tab to prevent key window closing:
                 let insertedTabIndex = insertNewTabIfNeeded(into: windowController, with: customURL)
                 tabCollectionViewModel.removeAllTabs(except: insertedTabIndex, forceChange: true)
