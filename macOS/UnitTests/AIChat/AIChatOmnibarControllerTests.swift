@@ -422,7 +422,7 @@ final class AIChatOmnibarControllerTests: XCTestCase {
             entityHasAccess: entityHasAccess,
             supportsImageUpload: supportsImageUpload,
             supportedTools: [],
-            accessTier: []
+            accessTier: entityHasAccess ? [AIChatUserTier.free.rawValue] : [AIChatUserTier.plus.rawValue]
         )
     }
 
