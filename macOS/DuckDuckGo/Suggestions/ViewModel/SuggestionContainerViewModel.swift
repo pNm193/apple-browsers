@@ -55,6 +55,7 @@ final class SuggestionContainerViewModel {
     private let featureFlagger: FeatureFlagger
     private let aiChatPreferencesStorage: AIChatPreferencesStorage
     private var suggestionResultCancellable: AnyCancellable?
+    private var aiChatPreferencesCancellable: AnyCancellable?
     private var cachedRowContents: [SuggestionRowContent]?
 
     init(isHomePage: Bool,
@@ -72,6 +73,7 @@ final class SuggestionContainerViewModel {
         self.featureFlagger = featureFlagger
         self.aiChatPreferencesStorage = aiChatPreferencesStorage
         subscribeToSuggestionResult()
+        subscribeToAIChatPreferences()
     }
 
     // MARK: - Section-based API (for TableView)
@@ -336,6 +338,14 @@ final class SuggestionContainerViewModel {
                 }
                 self.hasAutoSelectedSuggestion = true
                 self.select(at: 0)
+            }
+    }
+
+    private func subscribeToAIChatPreferences() {
+        aiChatPreferencesCancellable = aiChatPreferencesStorage.isAIFeaturesEnabledPublisher
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.invalidateRowContentsCache()
             }
     }
 
