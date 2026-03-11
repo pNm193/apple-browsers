@@ -1273,7 +1273,6 @@ extension AddressBarTextField: NSTextViewDelegate {
 
         let featureFlagger = Application.appDelegate.featureFlagger
         let isAIChatOmnibarToggleEnabled = featureFlagger.isFeatureOn(.aiChatOmnibarToggle)
-        let isChromeSidebarEnabled = featureFlagger.isFeatureOn(.aiChatChromeSidebar)
         let isGlobalAIEnabled = AIChatPreferences().isAIFeaturesEnabled
 
         var additionalMenuItems: [NSMenuItem] = [
@@ -1281,7 +1280,7 @@ extension AddressBarTextField: NSTextViewDelegate {
             .toggleFullWebsiteAddressMenuItem
         ]
 
-        if isGlobalAIEnabled && !isChromeSidebarEnabled {
+        if isGlobalAIEnabled {
             additionalMenuItems.append(.toggleAIChatAddressMenuItem(isOmnibarToggleEnabled: isAIChatOmnibarToggleEnabled))
         }
 
