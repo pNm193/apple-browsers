@@ -42,7 +42,13 @@ final class DefaultBrowserAndDockPromoDelegate: PromoDelegate {
     }
 
     func refreshEligibility() {
-        coordinator.evaluateEligibility()
+        if Thread.isMainThread {
+            coordinator.evaluateEligibility()
+        } else {
+            DispatchQueue.main.sync {
+                coordinator.evaluateEligibility()
+            }
+        }
     }
 
     init(type: DefaultBrowserAndDockPromptPresentationType,
