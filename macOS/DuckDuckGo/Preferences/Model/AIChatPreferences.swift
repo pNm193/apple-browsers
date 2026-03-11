@@ -167,11 +167,17 @@ final class AIChatPreferences: ObservableObject {
     }
 
     @Published var showDuckAIButtonInTabBar: Bool {
-        didSet { duckAIChromeButtonsVisibilityManager.setHidden(!showDuckAIButtonInTabBar, for: .duckAI) }
+        didSet {
+            guard showDuckAIButtonInTabBar != oldValue else { return }
+            duckAIChromeButtonsVisibilityManager.setHidden(!showDuckAIButtonInTabBar, for: .duckAI)
+        }
     }
 
     @Published var showSidebarButtonInTabBar: Bool {
-        didSet { duckAIChromeButtonsVisibilityManager.setHidden(!showSidebarButtonInTabBar, for: .sidebar) }
+        didSet {
+            guard showSidebarButtonInTabBar != oldValue else { return }
+            duckAIChromeButtonsVisibilityManager.setHidden(!showSidebarButtonInTabBar, for: .sidebar)
+        }
     }
 
     @MainActor func openLearnMoreLink() {
