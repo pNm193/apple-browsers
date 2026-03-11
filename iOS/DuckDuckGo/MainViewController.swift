@@ -4195,7 +4195,12 @@ extension MainViewController: OnboardingDelegate {
     }
 
     func needsToShowOnboardingIntro() -> Bool {
-        isStartupOnboardingPending || !tutorialSettings.hasSeenOnboarding
+        switch LaunchOptionsHandler().onboardingStatus {
+        case .notOverridden:
+            !tutorialSettings.hasSeenOnboarding
+        case .overridden:
+            isStartupOnboardingPending || !tutorialSettings.hasSeenOnboarding
+        }
     }
 
 }
